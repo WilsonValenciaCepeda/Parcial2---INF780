@@ -1,0 +1,591 @@
+{
+  "info": {
+    "_postman_id": "4f8875ab-a6b3-4192-b08d-ac33e86819f9",
+    "name": "Parcial 780",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "35893286"
+  },
+  "item": [
+    {
+      "name": "Crear producto simple",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"TC-01: Status code is 201\", function () {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});\r",
+              "\r",
+              "const jsonData = pm.response.json();\r",
+              "pm.environment.set(\"productId\", jsonData.id);\r",
+              "console.log(\"Producto creado con ID:\", jsonData.id);\r",
+              "\r",
+              "pm.test(\"TC-01: Stock default is 0\", function () {\r",
+              "    pm.expect(jsonData.stock).to.equal(0);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"TC-01: isActive default is true\", function () {\r",
+              "    pm.expect(jsonData.isActive).to.equal(true);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"TC-01: Price is a number\", function () {\r",
+              "    pm.expect(jsonData.price).to.be.a(\"number\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Borrador\", \"price\": 5}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear producto completo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"TC-02: Status code is 201\", function () {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});\r",
+              "\r",
+              "const jsonData = pm.response.json();\r",
+              "\r",
+              "pm.test(\"TC-02: Name is correct\", function () {\r",
+              "    pm.expect(jsonData.name).to.equal(\"Borradoresss\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"TC-02: Description is correct\", function () {\r",
+              "    pm.expect(jsonData.description).to.equal(\"Borran\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"TC-02: Price is correct\", function () {\r",
+              "    pm.expect(jsonData.price).to.equal(5);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"TC-02: Stock is correct\", function () {\r",
+              "    pm.expect(jsonData.stock).to.equal(15);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"TC-02: isActive is correct\", function () {\r",
+              "    pm.expect(jsonData.isActive).to.equal(true);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Borradoresss\", \r\n\"description\": \"Borran\", \r\n\"price\": 5, \r\n\"stock\": 15, \r\n\"isActive\": true}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar productos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"TC-03: Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "const jsonData = pm.response.json();\r",
+              "\r",
+              "pm.test(\"TC-03: Response has data and meta\", function () {\r",
+              "    pm.expect(jsonData).to.have.property(\"data\");\r",
+              "    pm.expect(jsonData).to.have.property(\"meta\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"TC-03: Meta default values are correct\", function () {\r",
+              "    pm.expect(jsonData.meta.page).to.equal(1);\r",
+              "    pm.expect(jsonData.meta.limit).to.equal(10);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"TC-03: Pagination is coherent\", function () {\r",
+              "    const total = jsonData.meta.total;\r",
+              "    const limit = jsonData.meta.limit;\r",
+              "    const lastPage = jsonData.meta.lastPage;\r",
+              "    const expectedLastPage = total === 0 ? 1 : Math.ceil(total / limit);\r",
+              "    pm.expect(lastPage).to.equal(expectedLastPage);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar con paginacion",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Filtrar por busqueda",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"TC-05: Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "const jsonData = pm.response.json();\r",
+              "\r",
+              "pm.test(\"TC-05: Response is an array\", function () {\r",
+              "    pm.expect(jsonData.data).to.be.an(\"array\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products?search=borrador",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ],
+          "query": [
+            {
+              "key": "search",
+              "value": "borrador"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Busqueda por ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"TC-06: Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "const jsonData = pm.response.json();\r",
+              "const expectedId = pm.environment.get(\"productId\");\r",
+              "\r",
+              "pm.test(\"TC-06: ID matches the expected one\", function () {\r",
+              "    pm.expect(jsonData.id).to.equal(expectedId);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"TC-06: Product has name and price\", function () {\r",
+              "    pm.expect(jsonData).to.have.property(\"name\");\r",
+              "    pm.expect(jsonData).to.have.property(\"price\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products/{{productId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "{{productId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Actualizar precio",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"TC-07: Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "const jsonData = pm.response.json();\r",
+              "\r",
+              "pm.test(\"TC-07: Price was  updated to 5.00\", function () {\r",
+              "    pm.expect(jsonData.price).to.equal(5.00);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"price\": 5.00}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products/{{productId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "{{productId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar producto",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"TC-08: Status code is 204\", function () {\r",
+              "    pm.response.to.have.status(204);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"TC-08: Response body is empty\", function () {\r",
+              "    pm.expect(pm.response.text()).to.be.empty;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products/6676a1a1-54e1-4cf7-b2fe-30f0ff9e99e4",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "6676a1a1-54e1-4cf7-b2fe-30f0ff9e99e4"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar producto eliminado",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"TC-09: Status code is 404\", function () {\r",
+              "    pm.response.to.have.status(404);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products/6676a1a1-54e1-4cf7-b2fe-30f0ff9e99e4",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "6676a1a1-54e1-4cf7-b2fe-30f0ff9e99e4"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar producto por UUID inexistente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"TC-10: Status code is 404\", function () {\r",
+              "    pm.response.to.have.status(404);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products/12345678-1234-1234-1234-123456789012",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "12345678-1234-1234-1234-123456789012"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear producto sin nombre",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Crear producto con precio negativo",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar productos con LIMIT",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Crear producto con nombre repetido",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"TC-14: Status code is 409 Conflict\", function () {\r",
+              "    pm.expect(pm.response.code).to.be.oneOf([409, 400]);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Borradoress\", \r\n\"price\": 100}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Actualizar nombre",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"TC-15: Status code is 409 Conflict\", function () {\r",
+              "    pm.expect(pm.response.code).to.be.oneOf([409, 400]);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Borradoressss\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products/564fd40b-e49c-4ed9-a753-3d458224d33e",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "564fd40b-e49c-4ed9-a753-3d458224d33e"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Prueba AC-02",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Prueba AC-03",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Filtrar Prueba AC-03",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products?isActive=false",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ],
+          "query": [
+            {
+              "key": "isActive",
+              "value": "false"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
